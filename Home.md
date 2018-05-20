@@ -17,8 +17,10 @@
 ```html
 <!-- 错误用法 -->
 <li param="data" if="!queryAll('#list li[name={{data.name}}]').length">...</li>
-<!-- 正确用法 -->
+<!-- 正确用法 字符串拼接-->
 <li param="data" if="!queryAll('#list li[name='+data.name+']').length">...</li>
+<!-- 正确用法 模板字符串-->
+<li param="data" if="!queryAll(`#list li[name=${data.name}]`).length">...</li>
 ```
 
 ## Demo
