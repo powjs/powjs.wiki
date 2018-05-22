@@ -24,7 +24,7 @@ PHPer 普遍赞同 PHP 本身就是最天然, 原生的 PHP 模板引擎, 因为
 
 直到今天写这篇文章, 我才发现 [pure-js][] 这篇文章里面也提到不少先行者, [jemplate][] 至少在 2006 年就创建了.
 
-今天在 [OSC][] 搜索 JavaScript 模板引擎你会得到 100+ 个结果.
+今天在 [OSC search][] JavaScript 模板引擎你会得到 100+ 个结果.
 
 共同特征: 全都支持插值.
 
@@ -156,25 +156,25 @@ class HelloMessage extends React.Component {
 
 ### 复杂度
 
-很难用唯一的标准去评判两个引擎的那个复杂度高. 这是由使用者的思维模式不同造成的.
+很难用唯一的标准去评判两个引擎那个复杂度低. 这是由使用者的思维模式不同造成的.
 例如前一章节列出的引擎在使用上以及预编译结果上的区别, 不同使用者感触是不同的.
 这正是这些不同引擎存在的合理性, 价值性. 世界因不同而精彩.
 
 ```text
-有认为这个应用场景有字符串模板就满足了需求, 轻量够用.
-有的使用者认为字符串拼接技术的模板引擎不够强壮.
-有的使用者认为 OOP 够理性, 够逻辑, 要抽象.
+有的使用者认为这个应用场景有字符串模板就满足了需求, 轻量够用.
+有的使用者认为字符串拼接技术的模板引擎不够强壮, 不够时代感.
+有的使用者认为 OOP 够理性, 够逻辑, 够抽象.
 有的使用者认为原生 HTML 才叫前端.
 有的使用者认为 VDOM 适用性更广.
 ```
 
 这些评判都有各自的理由, 标准是不同的.
 
-字符串模板类模板通常都很轻量, 不在本节讨论范围之内.
+字符串类模板通常都很轻量, 不在本节讨论范围之内.
 
 对于非字符串模板复杂度评判的共性标准是什么? 我认为, 可以考量数据绑定的复杂度.
 
-本文所指的数据绑定不只是插值, 上下文 Object 还包括事件, 甚至是整个运行期的浏览器环境.
+本文所指的数据绑定不只是插值, 还包括上下文以及事件, 甚至是整个运行期的宿主环境.
 
 事实上至少需要达到 VDOM 级别的引擎才具有这种能力, 因为通过 VDOM 可以映射到真实的 DOM 节点.
 
@@ -182,17 +182,17 @@ class HelloMessage extends React.Component {
 
 1. 入口参数是个 Object, 模板中的变量 `x` 是该对象的 `.x` 属性. 例: [virtual-stache-example][]
 1. 特定语法或属性, 比如: Vue.js 的 `<a v-on:click="doSomething">...</a>`, 属性 `computed`, `methods`
-1. 抽象的语义化属性, 比如: Vue.js 的 `active` 这个词适用于多种场景, 容易理解且很少产生歧义
+1. 抽象的语义化属性, 比如: Vue.js 的 `active` 这个词适用于多种场景, 容易理解且不产生歧义
 1. 不负责绑定, 需要使用者非常熟悉原生方法, 用原生方法进行绑定. 比如: PowJS
 
-这些模式只是理论方面的, 通常是模板引擎设计者关心的问题. 对于使用者来说不如直接问:
+这些模式只是理论方面的, 通常是模板引擎设计者要解决的问题. 对于使用者来说不如直接问:
 
 1. 可以在 HTML 模板中直接写最简单的 console.log(context) 来调试么?
 1. 可以在多层 DOM 树绑定或传递不同的上下文参数么?
-1. 可以在多层 DOM 树内层可以向上访问已经生成的 Node 么?
+1. 可以在多层 DOM 树内层向上访问已经生成的 Node 么?
 
-模板引擎团队会给你正确的解决办法, 但通常和问题字面描述的含义有所区别.
-我觉得这就是你评判选择的关键, 你对官方给出的正确方法的接受度.
+模板引擎团队会给你正确的解决办法, 但通常和问题字面描述的目标有所差异.
+我觉得这就是你评判选择的关键, 你对官方给出的正确方法的认可度.
 
 ## 嵌入到 DOM 中
 
@@ -200,7 +200,7 @@ class HelloMessage extends React.Component {
 
 这是本文开篇 PHP 自述里面的话, 历史原因 PHP 依然是服务器端的超文本预处理器, HTML 在 PHP 中依然是字符串. 但是:
 
-**PHP 视角中的 HTML 就是字符串, PHP 真的无缝嵌入到 HTML 这个"宿主"中了**
+**PHP 视角中的 HTML 就是字符串, PHP 真的无缝嵌入到 HTML 这个 "宿主" 中了**
 
 在 WEB 业内标准完善, 环境大大提高的今天, 前端模板引擎能不能突破仅仅嵌入到 HTML 字符串或嵌入到 VDOM, 能不能真正的
 
@@ -212,14 +212,12 @@ PowJS 做到了这一点, 当然我也是 [PowJS][] 的设计者. PowJS 是这�
 - 预编译输出原生 ECMAScript 代码
 - 模板语法结构与 ECMAScript 函数写法一致
 
-最终, 用 PowJS 写模板就是在写 ECMAScript 函数.
-
+最终, 写 PowJS 模板就像在写 ECMAScript 函数.
 
 [GoHub index][] 中的写法
 
 ```html
 <template>
-  <!-- 直接接受减肥后的 resp data -->
   <details func="repo" param="data" if="is.object(data.content)&&!sel(`#panel details[sha='${data.sha}']`)"
     open
     let="ctx=data.content"
@@ -248,24 +246,24 @@ PowJS 做到了这一点, 当然我也是 [PowJS][] 的设计者. PowJS 是这�
 </template>
 ```
 
-里面出现的指令并不陌生, 很多模版都有类似的指令设施, 这里面有:
+模板中出现的指令并不陌生, 是多数模版都会实现的指令. 这里面还有:
 
 - 全局对象 `is`,`sel`
 - 模板(函数)命名 `repo`, `list`
 - 模板(函数)入口形参 `data`
 - 自定义局部变量 `ctx`
 - 子模板(函数)形参推导 `data.sha`->`sha`
-- 自定义遍历值(子模板)形参推导 `ctx.Package,val-pkg`->`pkg`, `data.content,val-rep`->`rep`
+- 自定义遍历值到下层模板形参推导 `ctx.Package,val-pkg`->`pkg`, `data.content,val-rep`->`rep`
 - DOM 节点操作 `this.renew`, `this.appendTo`. 这直接渲染到页面 DOM 树
 - 流程控制 `break`
-- 伪节点 `if="':';"`, 渲染根本不生成 `div` 节点, 它是个伪节点, 相当于 "{}"
+- 伪节点 `if="':';"`, 渲染时根本不生成 `div` 节点, 它是个伪节点, 相当于块代码符号 "{}"
 
-最关键的是: 整个模板结构, 指令语义和 ECMAScript 函数完全一致.
+关键: 整个模板结构, 指令语义和 ECMAScript 函数完全一致.
 
-- 没有数据绑定, 你在写 ECMAScript 原生函数, 传参数好了, 要什么绑定
+- 没有数据绑定, 你写的是 ECMAScript 函数, 传参数好了, 要什么绑定
 - 没有事件绑定, 每个节点都是真实存在的, 直接写 addEventListener 好了
-- 要调试, 随便找个 `do` 或 `if` 或 `let` 插入 `_=console.log(x),` 好了, ECMAScript 逗号表达式几乎可以无缝插入所有原生语句
-- 导出视图 ECMAScript 源码, 下图截取自演示 [My Folders][]
+- 要调试, 随便找个 `do` 或 `if` 或 `let` 插入 `_=console.log(x),` 好了, 逗号表达式几乎可以无缝插入所有原生语句
+- 导出视图是 ECMAScript 源码, 下图截取自演示 [My Folders][]
 
 ![image](https://user-images.githubusercontent.com/489285/40382211-6cc88946-5e30-11e8-9ada-b6070b56cf5f.png)
 
@@ -273,7 +271,7 @@ PowJS 做到了这一点, 当然我也是 [PowJS][] 的设计者. PowJS 是这�
 
 PowJS 的理念是原生性, 原生的 DOM, 原生的 ECMAScript.
 
-原生也同样是 PowJS 的问题所在, 不是所有的使用者都喜欢原生, 我相信有使用者喜欢更抽象的风格, 他们眼中的原生总是带了点 "原始".
+原生也同样是 PowJS 的问题所在, 不是所有的使用者都喜欢原生, 我相信有的使用者更喜欢更抽象风格, 他们眼中的原生总是带了点 "原始".
 
 我的观点依然是:
 
@@ -291,7 +289,7 @@ PowJS 的理念是原生性, 原生的 DOM, 原生的 ECMAScript.
 [jCT]: https://code.google.com/p/jsct/
 [achun]: http://achun.iteye.com/blog/177326
 [github jCT]: https://github.com/achun/jCT
-[OSC]: https://www.oschina.net/search?q=%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E&scope=project&tag1=0&tag2=0&lang=28&os=0
+[OSC search]: https://www.oschina.net/search?q=%E6%A8%A1%E6%9D%BF%E5%BC%95%E6%93%8E&scope=project&tag1=0&tag2=0&lang=28&os=0
 [tpl.js]: https://www.oschina.net/p/tpl-js
 [T.js]: https://www.oschina.net/p/tjs
 [arttemplate]: https://www.oschina.net/p/arttemplate
