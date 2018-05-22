@@ -253,7 +253,7 @@ PowJS 做到了这一点, 当然我也是 [PowJS][] 的设计者. PowJS 是这�
 - 模板(函数)命名 `repo`, `list`
 - 模板(函数)入口形参 `data`
 - 自定义局部变量 `ctx`
-- 子模板(函数)形参推导 `data.sha`->`sha`
+- 下层模板(函数)形参推导 `data.sha`->`sha`
 - 自定义遍历值到下层模板形参推导 `ctx.Package,val-pkg`->`pkg`, `data.content,val-rep`->`rep`
 - DOM 节点操作 `this.renew`, `this.appendTo`. 这直接渲染到页面 DOM 树
 - 流程控制 `break`
